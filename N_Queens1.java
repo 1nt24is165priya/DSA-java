@@ -26,20 +26,23 @@ public class N_Queens1{
     }
 
 
-    public static void nQueens(char board[][], int row){
+    public static boolean nQueens(char board[][], int row){
         if(row == board.length){
             count++;
-            printBoard(board);
-            return;
+            //printBoard(board);
+            return true;
         }
         for(int j=0; j<board.length; j++){
             if(isSafe(board, row, j)){
             board[row][j] = 'Q';
-            nQueens(board, row+1);  //function call
+            if(nQueens(board, row+1)){
+                return true;
+            }
             board[row][j] = 'x';    //Backtracking step
             }
 
         }
+        return false;
     }
 
     public static void printBoard(char board[][]){
@@ -68,7 +71,14 @@ public class N_Queens1{
                 board[i][j] = 'x';
             }
         }
-        nQueens(board,0);
-        System.out.println("Total number of solutions is: " + count);
+        if(nQueens(board,0)){
+        System.out.println("solutions is possible ");
+        printBoard(board);
+        }
+        else{
+        System.out.println("solutions is not possible ");
+        
+        }
+        
     }
 }
