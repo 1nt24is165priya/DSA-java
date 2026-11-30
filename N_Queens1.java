@@ -28,6 +28,7 @@ public class N_Queens1{
 
     public static void nQueens(char board[][], int row){
         if(row == board.length){
+            count++;
             printBoard(board);
             return;
         }
@@ -54,6 +55,8 @@ public class N_Queens1{
 
     }
 
+
+    static int count = 0;
     public static void main(String args[]){
         System.out.println("Enter the value of n: ");
         Scanner sc = new Scanner(System.in);
@@ -66,5 +69,6 @@ public class N_Queens1{
             }
         }
         nQueens(board,0);
+        System.out.println("Total number of solutions is: " + count);
     }
 }
